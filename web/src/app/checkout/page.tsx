@@ -96,7 +96,9 @@ export default function CheckoutPage() {
       const result = await response.json();
 
       if (!response.ok) {
-        setErrorMessage(result.error || "Unable to submit your order. Try again.");
+        setErrorMessage(
+          result.error || "Unable to submit your order. Try again.",
+        );
         setStatus("error");
         setIsSubmitting(false);
         return;
@@ -119,8 +121,7 @@ export default function CheckoutPage() {
         <p className="eyebrow">Checkout</p>
         <h1>Complete your order</h1>
         <p>
-          Payment methods active now: cash on delivery or pickup, and
-          {" "}
+          Payment methods active now: cash on delivery or pickup, and{" "}
           {APP_CONFIG.mobileMoneyProvider}.
         </p>
       </section>
@@ -138,35 +139,41 @@ export default function CheckoutPage() {
           <form className="card checkout-form" onSubmit={handleSubmit}>
             <label>
               Full name
-              <input 
-                type="text" 
-                name="fullName" 
-                required 
+              <input
+                type="text"
+                name="fullName"
+                required
                 aria-invalid={!!formErrors.fullName}
-                aria-describedby={formErrors.fullName ? "fullName-error" : undefined}
+                aria-describedby={
+                  formErrors.fullName ? "fullName-error" : undefined
+                }
               />
               {formErrors.fullName && (
-                <p id="fullName-error" className="form-error">{formErrors.fullName}</p>
+                <p id="fullName-error" className="form-error">
+                  {formErrors.fullName}
+                </p>
               )}
             </label>
             <label>
               Phone number
-              <input 
-                type="tel" 
-                name="phone" 
-                required 
+              <input
+                type="tel"
+                name="phone"
+                required
                 aria-invalid={!!formErrors.phone}
                 aria-describedby={formErrors.phone ? "phone-error" : undefined}
               />
               {formErrors.phone && (
-                <p id="phone-error" className="form-error">{formErrors.phone}</p>
+                <p id="phone-error" className="form-error">
+                  {formErrors.phone}
+                </p>
               )}
             </label>
             <label>
               Delivery method
-              <select 
-                name="deliveryMethod" 
-                defaultValue="delivery" 
+              <select
+                name="deliveryMethod"
+                defaultValue="delivery"
                 required
                 onChange={(e) => setDeliveryMethod(e.target.value)}
               >
@@ -180,16 +187,20 @@ export default function CheckoutPage() {
             {deliveryMethod === "delivery" && (
               <label>
                 Delivery address <span aria-label="required">*</span>
-                <input 
-                  type="text" 
-                  name="address" 
-                  placeholder="Street and area" 
+                <input
+                  type="text"
+                  name="address"
+                  placeholder="Street and area"
                   required={deliveryMethod === "delivery"}
                   aria-invalid={!!formErrors.address}
-                  aria-describedby={formErrors.address ? "address-error" : undefined}
+                  aria-describedby={
+                    formErrors.address ? "address-error" : undefined
+                  }
                 />
                 {formErrors.address && (
-                  <p id="address-error" className="form-error">{formErrors.address}</p>
+                  <p id="address-error" className="form-error">
+                    {formErrors.address}
+                  </p>
                 )}
               </label>
             )}
@@ -197,7 +208,9 @@ export default function CheckoutPage() {
               Payment method
               <select name="paymentMethod" defaultValue="cash" required>
                 <option value="cash">Cash on delivery/pickup</option>
-                <option value="mobile_money">{APP_CONFIG.mobileMoneyProvider}</option>
+                <option value="mobile_money">
+                  {APP_CONFIG.mobileMoneyProvider}
+                </option>
               </select>
               {formErrors.paymentMethod && (
                 <p className="form-error">{formErrors.paymentMethod}</p>
@@ -205,10 +218,10 @@ export default function CheckoutPage() {
             </label>
             <label>
               Order notes
-              <textarea 
-                name="notes" 
-                rows={4} 
-                placeholder="Any request for your order" 
+              <textarea
+                name="notes"
+                rows={4}
+                placeholder="Any request for your order"
                 maxLength={500}
               />
             </label>
@@ -233,7 +246,9 @@ export default function CheckoutPage() {
                     <span>
                       {item.product.name} x {item.quantity}
                     </span>
-                    <strong>{formatCurrency(item.product.price * item.quantity)}</strong>
+                    <strong>
+                      {formatCurrency(item.product.price * item.quantity)}
+                    </strong>
                   </li>
                 ))}
               </ul>

@@ -27,10 +27,7 @@ export function validateEnvironment() {
 /**
  * Get validated environment variable with fallback
  */
-export function getEnv(
-  key: string,
-  fallback?: string,
-): string | undefined {
+export function getEnv(key: string, fallback?: string): string | undefined {
   return process.env[key] ?? fallback;
 }
 

@@ -20,7 +20,8 @@ export function isValidAdminToken(token: string | null): boolean {
 
   // Placeholder: In production, this should validate against a database
   // For now, we check if ADMIN_TOKEN env var is set and matches
-  const envToken = process.env.NEXT_PUBLIC_ADMIN_TOKEN || process.env.ADMIN_TOKEN;
+  const envToken =
+    process.env.NEXT_PUBLIC_ADMIN_TOKEN || process.env.ADMIN_TOKEN;
 
   return !!(envToken && token === envToken);
 }

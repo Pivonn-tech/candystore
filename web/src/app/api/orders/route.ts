@@ -20,10 +20,12 @@ const checkoutSchema = z.object({
   fullName: z.string().min(2),
   phone: z.string().min(5),
   deliveryMethod: z.enum(["delivery", "pickup"]),
-  address: z.string().refine(
-    (val) => !val || val.length >= 5,
-    "Address must be at least 5 characters if provided"
-  ),
+  address: z
+    .string()
+    .refine(
+      (val) => !val || val.length >= 5,
+      "Address must be at least 5 characters if provided",
+    ),
   paymentMethod: z.enum(["cash", "mobile_money"]),
   notes: z.string().max(500).optional(),
   items: z.array(orderItemSchema).min(1),
@@ -60,32 +62,35 @@ export async function POST(request: Request) {
   const parsed = checkoutSchema.safeParse(payload);
 
   if (!parsed.success) {
-    return apiError(
-      "Invalid order data",
-      400,
-      parsed.error.flatten()
-    );
+    return apiError("Invalid order data", 400, parsed.error.flatten());
   }
 
   const supabase = getSupabasePublicClient();
 
   if (!supabase) {
     console.error("Supabase not configured");
-    return apiError(
-      "Order service temporarily unavailable",
-      503
-    );
+    return apiError("Order service temporarily unavailable", 503);
   }
 
-  const { fullName, phone, deliveryMethod, address, paymentMethod, notes, items } =
-    parsed.data;
+  const {
+    fullName,
+    phone,
+    deliveryMethod,
+    address,
+    paymentMethod,
+    notes,
+    items,
+  } = parsed.data;
 
   // Validate that address is required for delivery
   if (deliveryMethod === "delivery" && !address) {
     return apiError("Address is required for delivery", 400);
   }
 
-  const totalAmount = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
+  const totalAmount = items.reduce(
+    (sum, item) => sum + item.price * item.quantity,
+    0,
+  );
 
   try {
     const { data: order, error: orderError } = await supabase
@@ -117,7 +122,9 @@ export async function POST(request: Request) {
       line_total: item.price * item.quantity,
     }));
 
-    const { error: itemsError } = await supabase.from("order_items").insert(orderItems);
+    const { error: itemsError } = await supabase
+      .from("order_items")
+      .insert(orderItems);
 
     if (itemsError) {
       console.error("Order items insertion error:", itemsError);

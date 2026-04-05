@@ -17,7 +17,7 @@ export default function Home() {
   // Get unique categories
   const categories = useMemo(
     () => [...new Set(products.map((p) => p.category))],
-    []
+    [],
   );
 
   // Filter products based on search and category
@@ -54,8 +54,9 @@ export default function Home() {
         <p className="eyebrow">✨ Fresh Candy Delivery and Pickup</p>
         <h1>Your favorite candy store, now online</h1>
         <p>
-          Browse our delicious selection, place orders in minutes, pay by cash or{" "}
-          {APP_CONFIG.mobileMoneyProvider}, and enjoy fast delivery or pickup.
+          Browse our delicious selection, place orders in minutes, pay by cash
+          or {APP_CONFIG.mobileMoneyProvider}, and enjoy fast delivery or
+          pickup.
         </p>
       </section>
 

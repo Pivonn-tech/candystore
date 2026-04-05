@@ -44,7 +44,8 @@ export class ErrorBoundary extends React.Component<
           <div className="error-container">
             <h2>Something went wrong</h2>
             <p>
-              We encountered an error and are working to fix it. Please refresh the page or try again later.
+              We encountered an error and are working to fix it. Please refresh
+              the page or try again later.
             </p>
             {process.env.NODE_ENV === "development" && this.state.error && (
               <details style={{ marginTop: "1rem", fontSize: "0.85rem" }}>

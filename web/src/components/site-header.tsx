@@ -14,8 +14,8 @@ export function SiteHeader() {
         <Link href="/" className="brand-mark">
           🍬 Candy Store
         </Link>
-        
-        <button 
+
+        <button
           className="mobile-menu-btn"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           aria-label="Toggle menu"
@@ -23,8 +23,8 @@ export function SiteHeader() {
           ☰
         </button>
 
-        <nav 
-          className={`main-nav ${mobileMenuOpen ? 'mobile-open' : ''}`}
+        <nav
+          className={`main-nav ${mobileMenuOpen ? "mobile-open" : ""}`}
           aria-label="Main navigation"
         >
           <Link href="/" onClick={() => setMobileMenuOpen(false)}>
@@ -33,7 +33,11 @@ export function SiteHeader() {
           <Link href="/checkout" onClick={() => setMobileMenuOpen(false)}>
             Checkout
           </Link>
-          <Link href="/checkout" className="cart-pill" onClick={() => setMobileMenuOpen(false)}>
+          <Link
+            href="/checkout"
+            className="cart-pill"
+            onClick={() => setMobileMenuOpen(false)}
+          >
             🛒 Cart <span className="cart-count">{itemCount}</span>
           </Link>
         </nav>
