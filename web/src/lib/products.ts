@@ -9,6 +9,10 @@ export const products: Product[] = [
     image: "/products/candy-01.jpg",
     category: "Mixed Candy",
     inStock: true,
+    stock: 24,
+    rating: 4.8,
+    reviews: 156,
+    badge: "popular",
   },
   {
     id: "candy-02",
@@ -18,6 +22,10 @@ export const products: Product[] = [
     image: "/products/candy-02.jpg",
     category: "Caramel",
     inStock: true,
+    stock: 18,
+    rating: 4.6,
+    reviews: 89,
+    badge: "sale",
   },
   {
     id: "candy-03",
@@ -27,6 +35,10 @@ export const products: Product[] = [
     image: "/products/candy-03.jpg",
     category: "Fruit Candy",
     inStock: true,
+    stock: 32,
+    rating: 4.9,
+    reviews: 203,
+    badge: "new",
   },
   {
     id: "candy-04",
@@ -36,5 +48,8 @@ export const products: Product[] = [
     image: "/products/candy-04.jpg",
     category: "Toffee",
     inStock: true,
+    stock: 12,
+    rating: 4.7,
+    reviews: 142,
   },
 ];

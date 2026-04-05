@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Baloo_2, Nunito } from "next/font/google";
 import { CartProvider } from "@/components/cart-provider";
+import { ErrorBoundary } from "@/components/error-boundary";
 import { SiteHeader } from "@/components/site-header";
 import "./globals.css";
 
@@ -30,16 +31,18 @@ export default function RootLayout({
       className={`${displayFont.variable} ${bodyFont.variable} h-full antialiased`}
     >
       <body className="min-h-full app-body">
-        <CartProvider>
-          <SiteHeader />
-          {children}
-          <footer className="site-footer">
-            <div className="shell">
-              <p>Candy Store</p>
-              <p>Customer support ready for delivery and pickup orders.</p>
-            </div>
-          </footer>
-        </CartProvider>
+        <ErrorBoundary>
+          <CartProvider>
+            <SiteHeader />
+            {children}
+            <footer className="site-footer">
+              <div className="shell">
+                <p>Candy Store</p>
+                <p>Customer support ready for delivery and pickup orders.</p>
+              </div>
+            </footer>
+          </CartProvider>
+        </ErrorBoundary>
       </body>
     </html>
   );
